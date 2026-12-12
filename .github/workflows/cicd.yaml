@@ -4,19 +4,31 @@ on:
   workflow_dispatch:
 
 jobs:
+  code:
+    runs-on: ubuntu-slim
+    steps:
+      - name: code pull
+        run: echo "Code pull from github"
+        
   Build:
+   needs: code
    runs-on: ubuntu-22.04
    steps:
      - name: code checkout
        run: echo "This is building the code"
        
   test:
+    needs: Build
     runs-on: ubuntu-24.04
     steps:
       - name: test the code
         run: echo "Testing the code"
 
   deploy:
+    needs:
+      - Build
+      - test
+      
     runs-on: ubuntu-latest
     steps:
       - name: Deploy the code
