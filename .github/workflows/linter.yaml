@@ -9,6 +9,11 @@ jobs:
     steps:
       - name: clone the code
         uses: actions/checkout@v7
+
+      - name: install python
+        uses: actions/checkout@v7
+        with:
+          python-version: '3.13'
         
       - name: linter check
         run: pip install ruff
