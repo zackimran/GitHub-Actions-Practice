@@ -1,0 +1,16 @@
+# Workflow
+# jobs
+# steps
+# action
+
+name: Hello workflow
+
+on: 
+  workflow_dispatch:
+jobs:
+  build:
+   runs-on: ubuntu-latest
+   steps:
+     - name: Say hello to all
+       run: echo "Hello Everyone"
+  
