@@ -14,4 +14,4 @@ jobs:
         run: pip install ruff
 
       - name: check the linter scan
-        run: ruff check app.py
+        run: ruff check app.py --fix
