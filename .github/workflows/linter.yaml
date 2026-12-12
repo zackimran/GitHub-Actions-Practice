@@ -12,3 +12,6 @@ jobs:
         
       - name: linter check
         run: pip install pylint
+
+      - name: check the linter scan
+        run: pylint .
