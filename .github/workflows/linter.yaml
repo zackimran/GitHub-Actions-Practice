@@ -11,7 +11,7 @@ jobs:
         uses: actions/checkout@v7
         
       - name: linter check
-        run: pip install pylint
+        run: pip install ruff
 
       - name: check the linter scan
-        run: pylint .
+        run: ruff check app.py
